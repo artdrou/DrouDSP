@@ -1,5 +1,12 @@
-/.vscode/
-/venv/
+__pycache__/
 *.pyc
-*.egg-info
-/sandbox
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.vscode/
+*.wav
+*.csv

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "speakermeas"
+version = "0.1.0"
+description = "Loudspeaker measurement toolkit: log sweeps, impulse responses, transfer functions, impedance and Thiele-Small parameters."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Arthur Drouadène" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+keywords = ["audio", "acoustics", "loudspeaker", "measurement", "thiele-small", "dsp"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+audio = ["sounddevice>=0.4"]
+all = ["matplotlib>=3.7", "sounddevice>=0.4"]
+dev = ["pytest>=7", "ruff>=0.4", "matplotlib>=3.7"]
+
+[project.scripts]
+speakermeas = "speakermeas.cli:main"
+
+[project.urls]
+Repository = "https://github.com/artdrou/speaker-measurement"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/speakermeas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
